@@ -3,17 +3,35 @@ let currentLevel
 let tutorial = false
 let counter = 0
 let health = 3
-let time = 6
+let time = 10
 let feedback = "";
+let points = 0
 
+document.getElementById("Ps").style.display = "none";
+document.getElementById("gameOverScore").style.display = "none";
 
 const graphPic = document.getElementById("graph");
 graphPic.style.display = "none";
 const timerHTML = document.getElementById("timerHTML");
 timerHTML.style.visibility = "hidden";
 const feedbackHTML = document.getElementById("feedback");
-// const points = document.getElementById("Ps"); //ich hab noch keine points eingeführt
+const pointsHTML = document.getElementById("points"); //ich hab noch keine points eingeführt
 const imagetargetHTML = document.getElementById("targetImage");
+const introHTML = document.getElementById("Ps");
+pointsHTML.textContent = points;
+const healthHTML = document.getElementById("health");
+healthHTML.textContent = health
+const gameOverScoreHTML = document.getElementById("gameOverScore");
+const scoreHTML = document.getElementById("score");
+
+let introImages = [
+    document.getElementById("P1"),
+    document.getElementById("P2"),
+    document.getElementById("P3"),
+    document.getElementById("P4"),
+    document.getElementById("P5")
+];
+
 
 let images = {
     numbers: {
@@ -42,28 +60,27 @@ let images = {
 };
 
 let numberArray = [
-    { value: "1", point: 1, min: 0, max: 10 },
-    { value: "2", point: 2, min: 50, max: 80 },
-    { value: "3", point: 3, min: 100, max: 130 },
-    { value: "4", point: 4, min: 150, max: 170 },
-    { value: "5", point: 5, min: 190, max: 210 }
+    { value: "1", point: 1, min: 600, max: 850 },
+    { value: "2", point: 2, min: 1000, max: 1300 },
+    { value: "3", point: 3, min: 1500, max: 1800 },
+    { value: "4", point: 4, min: 1900, max: 2100 },
+    { value: "5", point: 5, min: 2400, max: 4000 }
 ]
 
-
 let fruitArray = [
-    { value: "Banana", point: 1, min: 0, max: 10 },
-    { value: "Mango", point: 2, min: 50, max: 80 },
-    { value: "Orange", point: 3, min: 100, max: 130 },
-    { value: "Peach", point: 4, min: 150, max: 170 },
-    { value: "Apple", point: 5, min: 190, max: 210 }
+    { value: "Banana", point: 1,min: 600, max: 850  },
+    { value: "Mango", point: 2, min: 1000, max: 1300 },
+    { value: "Orange", point: 3, min: 1500, max: 1800 },
+    { value: "Peach", point: 4, min: 1900, max: 2100 },
+    { value: "Apple", point: 5, min: 2400, max: 4000 }
 ];
 
 let colorArray = [
-    { value: "Blue", point: 1, min: 0, max: 10 },
-    { value: "Red", point: 2, min: 50, max: 80 },
-    { value: "Green", point: 3, min: 100, max: 130 },
-    { value: "Pink", point: 4, min: 150, max: 170 },
-    { value: "Orange", point: 5, min: 190, max: 210 }
+    { value: "Blue", point: 1,min: 600, max: 850},
+    { value: "Red", point: 2, min: 1000, max: 1300 },
+    { value: "Green", point: 3,min: 1500, max: 1800 },
+    { value: "Pink", point: 4, min: 1900, max: 2100 },
+    { value: "Orange", point: 5, min: 2400, max: 4000 }
 ];
 
 
@@ -158,14 +175,40 @@ function getRandomLetter(level) {
 
 
 function startGame(level) {
+    document.getElementById("gameOverScore").style.display = "none";
+    currentLevel = level
+    if (level == 0) {
+        tutorial = true
+    }
+    else {
+        tutorial = false
+    }
 
-
+    getRandomLetter(currentLevel)
     //Graph wird angezeigt am Anfang des Levels
     if (counter < 1) {
         graphPic.style.display = "block"; //show 
+        document.getElementById("Ps").style.display = "block";
         imagetargetHTML.style.display = "none";
-        points.style.visibility = "visible";
+        pointsHTML.style.visibility = "visible";
         timerHTML.style.visibility = "hidden";
+        introHTML.style.display = "block";
+
+
+
+        let imageList;
+
+        switch (level) {
+            case 0: imageList = images.numbers; break;
+            case 1: imageList = images.fruits; break;
+            case 2: imageList = images.colors; break;
+        }
+
+
+
+        currentArray.forEach((item, i) => {
+            document.getElementById("P" + i).src = imageList[item.value];
+        });
 
 
         switch (level) {
@@ -177,9 +220,10 @@ function startGame(level) {
 
         setTimeout(() => {
             graphPic.style.display = "none";
+            document.getElementById("Ps").style.display = "none";
             imagetargetHTML.style.display = "block";
             timerHTML.style.visibility = "visible";
-            time = 6;
+            time = 10;
             handleTimer();
         }, delay);
 
@@ -187,9 +231,10 @@ function startGame(level) {
     }
     else {
         graphPic.style.display = "none";
+        document.getElementById("Ps").style.display = "none";
         imagetargetHTML.style.display = "block";
         timerHTML.style.visibility = "visible";
-        time = 6
+        time = 10
         handleTimer();
     }
 
@@ -202,14 +247,6 @@ function startGame(level) {
 
     console.log(health);
 
-    currentLevel = level
-    if (level == 0) {
-        tutorial = true
-    }
-    else {
-        tutorial = false
-    }
-    getRandomLetter(currentLevel)
 
 }
 
@@ -229,6 +266,27 @@ function handleTimer() {
         let inRange = distance > target.min && distance < target.max;
 
         if (inRange) {
+            switch (currentLevel) {
+                case 1:
+                    points++
+                    pointsHTML.textContent = points;
+
+                    break;
+
+                case 2:
+                    points++
+                    points++
+                    pointsHTML.textContent = points;
+                    break;
+
+                // case 3:
+                //     points++
+                //     points++
+                //     points++
+                //     break;
+
+            }
+            console.log(points);
             console.log("Geschafft");
             feedback = "Correct!";
             feedbackHTML.textContent = feedback;
@@ -241,6 +299,7 @@ function handleTimer() {
             feedbackHTML.textContent = feedback;
             feedbackHTML.style.visibility = "visible";
             health--;
+            healthHTML.textContent = health
         }
 
         switch (counter) {
@@ -261,9 +320,21 @@ function handleTimer() {
                 break;
         }
 
-        if (tutorial) return;
 
         counter++;
+
+        if (tutorial) {
+            if (counter == 3) {
+                return;
+            }
+
+            setTimeout(() => {
+                time = 10;
+                startGame(currentLevel);
+            }, 5000);
+
+            return;
+        }
 
         if (counter == 3) {
             currentLevel++;
@@ -273,10 +344,17 @@ function handleTimer() {
             r3 = undefined;
         }
 
-        if (health == 0) return;
+        if (health == 0) {
+
+
+            gameOverScoreHTML.style.display = "flex";
+            scoreHTML.innerText = points;
+            console.log(gameOverScoreHTML);
+            return;
+        }
 
         setTimeout(() => {
-            time = 6;
+            time = 10;
             startGame(currentLevel);
         }, 5000);
 
