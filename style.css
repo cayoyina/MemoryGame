@@ -1,0 +1,19 @@
+#bruh {
+    position: relative;
+    width: 500px;
+    height: 500px;
+}
+
+#bruh img {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#targetImage {
+    z-index: 1;
+}
+
+#graph {
+    z-index: 10;
+}
