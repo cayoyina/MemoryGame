@@ -2,13 +2,13 @@ let distance
 let currentLevel
 let tutorial = false
 let counter = 0
-let health = 30
+let health = 3
 let timeVar = 6
 let time = timeVar
 let feedback = "";
 let points = 0
 let levelTime = 3000
-let titleTime = 1000
+let titleTime = 0
 let newLevel = false
 
 document.getElementById("Ps").style.display = "none";
@@ -387,7 +387,7 @@ function handleTimer() {
             r3 = undefined;
         } else {
             newLevel = false;
-            titleTime = 1000
+            titleTime = 0
         }
 
         if (health == 0) {
