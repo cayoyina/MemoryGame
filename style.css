@@ -1,3 +1,23 @@
 #Ps {
-align-items: center;
+    align-items: center;
+}
+
+#points {
+    font-size:200%;
+}
+
+#health {
+    font-size:200%;
+}
+
+#timerHTML {
+    font-size:200%;
+}
+
+#feedback {
+    font-size:400%;
+}
+
+#newLevel {
+    font-size:400%;
 }
