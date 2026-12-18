@@ -2,7 +2,7 @@ let distance
 let currentLevel
 let tutorial = false
 let counter = 0
-let health = 3
+let health = 300
 let timeVar = 5
 let time = timeVar
 let feedback = "";
@@ -486,15 +486,13 @@ function handleTimer() {
                 case 3:
                     points++
                     points++
-                    points++
                     pointsHTML.textContent = "Points: " + points;
                     break;
 
                 case 4:
                     points++
                     points++
-                    points++
-                    points++
+                   
                     pointsHTML.textContent = "Points: " + points;
                     break;
 
@@ -502,8 +500,7 @@ function handleTimer() {
                     points++
                     points++
                     points++
-                    points++
-                    points++
+                   
                     pointsHTML.textContent = "Points: " + points;
                     break;
 
@@ -511,17 +508,11 @@ function handleTimer() {
                     points++
                     points++
                     points++
-                    points++
-                    points++
-                    points++
+                    
                     pointsHTML.textContent = "Points: " + points;
                     break;
 
                 case 7:
-                    points++
-                    points++
-                    points++
-                    points++
                     points++
                     points++
                     points++
@@ -533,19 +524,10 @@ function handleTimer() {
                     points++
                     points++
                     points++
-                    points++
-                    points++
-                    points++
-                    points++
                     pointsHTML.textContent = "Points: " + points;
                     break;
 
                 case 9:
-                    points++
-                    points++
-                    points++
-                    points++
-                    points++
                     points++
                     points++
                     points++
