@@ -3,11 +3,11 @@ let currentLevel
 let tutorial = false
 let counter = 0
 let health = 3
-let timeVar = 6
+let timeVar = 5
 let time = timeVar
 let feedback = "";
 let points = 0
-let levelTime = 3000
+let levelTime = 2000
 let titleTime = 0
 let newLevel = false
 
@@ -71,6 +71,54 @@ let images = {
         "Snake": "Media/Pictures/snake.png",
         "Crab": "Media/Pictures/crab.png",
         "Cat": "Media/Pictures/cat.png"
+    },
+
+    arrows: {
+        "diagonal": "Media/Pictures/arrows/diagonal.png",
+        "down": "Media/Pictures/arrows/down.png",
+        "left": "Media/Pictures/arrows/left.png",
+        "right": "Media/Pictures/arrows/right.png",
+        "up": "Media/Pictures/arrows/up.png"
+    },
+
+    bodyParts: {
+        "eye": "Media/Pictures/bodyParts/eye.png",
+        "gum": "Media/Pictures/bodyParts/gum.png",
+        "nail": "Media/Pictures/bodyParts/nail.png",
+        "tongue": "Media/Pictures/bodyParts/tongue.png",
+        "tooth": "Media/Pictures/bodyParts/tooth.png"
+    },
+
+    harderShapes: {
+        "bolt": "Media/Pictures/harderShapes/bolt.png",
+        "jewStar": "Media/Pictures/harderShapes/jewStar.png",
+        "roundSpeechBubble": "Media/Pictures/harderShapes/roundSpeechBubble.png",
+        "squaredSpeechBubble": "Media/Pictures/harderShapes/squaredSpeechBubble.png",
+        "twinkleStar": "Media/Pictures/harderShapes/twinkleStar.png"
+    },
+
+    hats: {
+        "bow": "Media/Pictures/hats/bow.png",
+        "catEars": "Media/Pictures/hats/catEars.png",
+        "glasses": "Media/Pictures/hats/glasses.png",
+        "hat": "Media/Pictures/hats/hat.png",
+        "headPhones": "Media/Pictures/hats/headPhones.png"
+    },
+
+    movies: {
+        "anime": "Media/Pictures/movies/anime.png",
+        "horror": "Media/Pictures/movies/horror.png",
+        "kids": "Media/Pictures/movies/kids.png",
+        "love": "Media/Pictures/movies/love.png",
+        "thriller": "Media/Pictures/movies/thriller.png"
+    },
+
+    shapes: {
+        "arrowdown": "Media/Pictures/shapes/arrowdown.png",
+        "circle": "Media/Pictures/shapes/circle.png",
+        "square": "Media/Pictures/shapes/square.png",
+        "star": "Media/Pictures/shapes/star.png",
+        "triangle": "Media/Pictures/shapes/triangle.png"
     }
 };
 
@@ -106,6 +154,56 @@ let animalArray = [
     { value: "Cat", point: 5, min: 2400, max: 4000 }
 ];
 
+let arrowArray = [
+    { value: "diagonal", point: 1, min: 600, max: 850 },
+    { value: "down", point: 2, min: 1000, max: 1300 },
+    { value: "left", point: 3, min: 1500, max: 1800 },
+    { value: "right", point: 4, min: 1900, max: 2100 },
+    { value: "up", point: 5, min: 2400, max: 4000 }
+];
+
+let bodyPartsArray = [
+    { value: "eye", point: 1, min: 600, max: 850 },
+    { value: "gum", point: 2, min: 1000, max: 1300 },
+    { value: "nail", point: 3, min: 1500, max: 1800 },
+    { value: "tongue", point: 4, min: 1900, max: 2100 },
+    { value: "tooth", point: 5, min: 2400, max: 4000 }
+];
+
+let harderShapesArray = [
+    { value: "bolt", point: 1, min: 600, max: 850 },
+    { value: "jewStar", point: 2, min: 1000, max: 1300 },
+    { value: "roundSpeechBubble", point: 3, min: 1500, max: 1800 },
+    { value: "squaredSpeechBubble", point: 4, min: 1900, max: 2100 },
+    { value: "twinkleStar", point: 5, min: 2400, max: 4000 }
+];
+
+let hatsArray = [
+    { value: "bow", point: 1, min: 600, max: 850 },
+    { value: "catEars", point: 2, min: 1000, max: 1300 },
+    { value: "glasses", point: 3, min: 1500, max: 1800 },
+    { value: "hat", point: 4, min: 1900, max: 2100 },
+    { value: "headPhones", point: 5, min: 2400, max: 4000 }
+];
+
+let moviesArray = [
+    { value: "anime", point: 1, min: 600, max: 850 },
+    { value: "horror", point: 2, min: 1000, max: 1300 },
+    { value: "kids", point: 3, min: 1500, max: 1800 },
+    { value: "love", point: 4, min: 1900, max: 2100 },
+    { value: "thriller", point: 5, min: 2400, max: 4000 }
+];
+
+let shapesArray = [
+    { value: "arrowdown", point: 1, min: 600, max: 850 },
+    { value: "circle", point: 2, min: 1000, max: 1300 },
+    { value: "square", point: 3, min: 1500, max: 1800 },
+    { value: "star", point: 4, min: 1900, max: 2100 },
+    { value: "triangle", point: 5, min: 2400, max: 4000 }
+];
+
+
+
 let values = null
 let tutorialValues = null
 let currentArray;
@@ -127,6 +225,30 @@ function randomizeValues(level) {
 
         case 3:
             currentArray = animalArray;
+            break;
+
+        case 4:
+            currentArray = bodyPartsArray;
+            break;
+
+        case 5:
+            currentArray = arrowArray;
+            break;
+
+        case 6:
+            currentArray = shapesArray;
+            break;
+
+        case 7:
+            currentArray = hatsArray;
+            break;
+
+        case 8:
+            currentArray = moviesArray;
+            break;
+
+        case 9:
+            currentArray = harderShapesArray;
             break;
     }
 
@@ -185,6 +307,36 @@ function getRandomLetter(level) {
             target = animalArray[random]
             targetHTML.src = images.animals[target.value];
             break;
+
+        case 4:
+            target = bodyPartsArray[random]
+            targetHTML.src = images.bodyParts[target.value];
+            break;
+
+        case 5:
+            target = arrowArray[random]
+            targetHTML.src = images.arrows[target.value];
+            break;
+
+        case 6:
+            target = shapesArray[random]
+            targetHTML.src = images.shapes[target.value];
+            break;
+
+        case 7:
+            target = hatsArray[random]
+            targetHTML.src = images.hats[target.value];
+            break;
+
+        case 8:
+            target = moviesArray[random]
+            targetHTML.src = images.movies[target.value];
+            break;
+
+        case 9:
+            target = harderShapesArray[random]
+            targetHTML.src = images.harderShapes[target.value];
+            break;
     }
 
 
@@ -242,6 +394,12 @@ function startGame(level) {
                 case 1: imageList = images.fruits; break;
                 case 2: imageList = images.colors; break;
                 case 3: imageList = images.animals; break;
+                case 4: imageList = images.bodyParts; break;
+                case 5: imageList = images.arrows; break;
+                case 6: imageList = images.shapes; break;
+                case 7: imageList = images.hats; break;
+                case 8: imageList = images.movies; break;
+                case 9: imageList = images.harderShapes; break;
             }
 
 
@@ -255,7 +413,13 @@ function startGame(level) {
                 case 0: delay = 7000; break;
                 case 1: delay = 5000; break;
                 case 2: delay = 4000; break;
-                case 3: delay = 3000; break;
+                case 3: delay = 3900; break;
+                case 4: delay = 3800; break;
+                case 5: delay = 3700; break;
+                case 6: delay = 3600; break;
+                case 7: delay = 3500; break;
+                case 8: delay = 3400; break;
+                case 9: delay = 3300; break;
             }
 
             setTimeout(() => {
@@ -326,11 +490,75 @@ function handleTimer() {
                     pointsHTML.textContent = "Points: " + points;
                     break;
 
+                case 4:
+                    points++
+                    points++
+                    points++
+                    points++
+                    pointsHTML.textContent = "Points: " + points;
+                    break;
+
+                case 5:
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    pointsHTML.textContent = "Points: " + points;
+                    break;
+
+                case 6:
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    pointsHTML.textContent = "Points: " + points;
+                    break;
+
+                case 7:
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    pointsHTML.textContent = "Points: " + points;
+                    break;
+
+                case 8:
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    pointsHTML.textContent = "Points: " + points;
+                    break;
+
+                case 9:
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    points++
+                    pointsHTML.textContent = "Points: " + points;
+                    break;
+
             }
             console.log(points);
             console.log("Geschafft");
             feedback = "Correct!";
             feedbackHTML.textContent = feedback;
+            feedbackHTML.style.color = "green";
             feedbackHTML.style.visibility = "visible";
         }
         else {
@@ -338,6 +566,7 @@ function handleTimer() {
             console.log(target);
             feedback = "Wrong!";
             feedbackHTML.textContent = feedback;
+            feedbackHTML.style.color = "red";
             feedbackHTML.style.visibility = "visible";
             health--;
             healthHTML.textContent = "Lifes: " + health
@@ -396,6 +625,17 @@ function handleTimer() {
             console.log(gameOverScoreHTML);
             return;
         }
+
+        if (currentLevel > 9) {
+            imagetargetHTML.style.display = "none";
+            feedbackHTML.textContent = "WELL DONE!";
+            feedbackHTML.style.color = "green";
+            feedbackHTML.style.visibility = "visible";
+            return;
+        }
+
+
+
 
         setTimeout(() => {
             time = timeVar;
